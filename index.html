@@ -82,12 +82,40 @@ section.fehlt::after{content:"Hier fehlt noch deine Antwort.";display:block;marg
 #danke .abzug .figur{filter:none}
 .abzug i{display:none}
 body.fertig button.senden{background:none;color:#fff;border:1.5px solid var(--leise)}
+.motiv .szene{position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);filter:blur(2.5px)}
+.motiv{background:#1f6478}
+.motiv .figur{filter:blur(var(--unscharf,7px)) drop-shadow(0 4px 10px rgba(0,20,30,.45))}
+#danke .abzug .figur{filter:drop-shadow(0 4px 10px rgba(0,20,30,.45))}
+.motiv i{filter:drop-shadow(0 0 3px rgba(0,0,0,.5))}
+.af{position:absolute;left:35.5%;top:17%;width:29%;height:48%;border:1.5px dashed rgba(255,255,255,.75);border-radius:8px;transform:scale(1.18);transition:transform .4s,border-color .3s}
+body.scharf .af{transform:none;border:2px solid #5fe59a}
+.abzug .af{display:none}
+.brief p.gruss{font-family:"Bradley Hand","Segoe Print",cursive;font-size:26px;line-height:1.2;transform:rotate(-2deg);margin:4px 0 16px}
+.los{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--leise);border-radius:99px;color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.los:focus-visible{outline:3px solid var(--gelb);outline-offset:3px}
+html{scroll-behavior:smooth}
+#f{scroll-margin-top:0}
+section.fertig label b{font-size:0}
+section.fertig label b::after{content:"✓";font-size:17px}
+body:not(.scharf):not(.fertig) button.senden{background:linear-gradient(90deg,var(--gelb) var(--voll,0%),#e3cb8f var(--voll,0%))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="julius" viewBox="0 0 300 200">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="see" viewBox="0 0 300 200">
+<rect width="300" height="200" fill="url(#himmel)"/>
+<circle cx="232" cy="78" r="21" fill="#ffd27a"/>
+<path d="M0 112Q45 82 92 104T186 98T300 92V130H0Z" fill="#2c6673"/>
+<path d="M0 118l12-28 8 16 11-34 13 38 9-18 11 26v12H0ZM232 130l10-30 9 17 12-40 13 44 9-20 15 29Z" fill="#0f3a42"/>
+<rect y="126" width="300" height="74" fill="#1d5c70"/>
+<path d="M214 134h38M222 144h24M208 156h46M228 170h18" stroke="#ffd27a" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+<path d="M14 150h36M40 172h50" stroke="#8fc3c9" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>
+</symbol>
+<linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b6f86"/><stop offset=".55" stop-color="#e8a878"/></linearGradient>
+<symbol id="julius" viewBox="0 0 300 200">
 <path d="M62 200C66 152 104 138 150 138S234 152 238 200Z" fill="#14808c"/>
 <path d="M132 112h36v30c-8 12-28 12-36 0Z" fill="#c99a78"/>
+<ellipse cx="113" cy="87" rx="7" ry="11" fill="#d4a580"/><ellipse cx="187" cy="87" rx="7" ry="11" fill="#c99a78"/>
 <ellipse cx="150" cy="82" rx="37" ry="44" fill="#dcb08c"/>
 <path d="M111 84C104 34 128 20 154 22c30 1 42 26 35 62-5-14-9-22-15-27-18 7-38 6-49-1-7 7-10 16-14 28Z" fill="#4a3124"/>
 <path d="M127 75q8-5 15 0M158 75q8-5 15 0" fill="none" stroke="#4a3124" stroke-width="3.5" stroke-linecap="round"/>
@@ -96,20 +124,25 @@ body.fertig button.senden{background:none;color:#fff;border:1.5px solid var(--le
 <path d="M136 106q14 12 28 0" fill="none" stroke="#83402f" stroke-width="3.5" stroke-linecap="round"/>
 <path d="M112 144L136 172M188 144L164 172" stroke="#fbbc30" stroke-width="5"/>
 <rect x="122" y="166" width="56" height="34" rx="6" fill="#161b22"/><rect x="128" y="160" width="18" height="8" rx="2" fill="#161b22"/><circle cx="150" cy="184" r="12" fill="#45505c" stroke="#fbbc30" stroke-width="3"/><circle cx="146" cy="180" r="3" fill="#fff"/>
+<path d="M160 40c22 6 28 24 27 44-2 26-18 42-37 42 16-10 24-26 24-46 0-18-4-30-14-40Z" fill="#8a4f2e" opacity=".18"/>
+<path d="M122 45c10-13 30-18 44-10" fill="none" stroke="#80583f" stroke-width="4" stroke-linecap="round"/>
+<path d="M128 138q22 18 44 0" fill="none" stroke="#0e6670" stroke-width="7" stroke-linecap="round"/>
+<path d="M192 146c28 10 42 28 46 54h-22c-4-22-12-36-30-44Z" fill="#0e6670" opacity=".55"/>
 </symbol></svg>
 <main>
 <header>
 <h1>Wie siehst<br>du mich?</h1>
-<div class="sucher" id="bild"><div class="motiv"><svg class="figur" viewBox="0 0 300 200" role="img" aria-label="Porträt von Julius, gezeichnet"><use href="#julius"/></svg><i></i><i></i><i></i><i></i></div></div>
+<div class="sucher" id="bild"><div class="motiv"><svg class="szene" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#see"/></svg><svg class="figur" viewBox="0 0 300 200" role="img" aria-label="Porträt von Julius, gezeichnet"><use href="#julius"/></svg><span class="af" aria-hidden="true"></span><i></i><i></i><i></i><i></i></div></div>
 <p class="hinweis" id="hinweis">Noch unscharf. Jede Antwort stellt scharf.</p>
 <div class="brief">
 <p>Ey, hör mal zu: Ich brauche für meine Hausarbeit deine Unterstützung!</p>
 <p>Wir sollen in unserem persönlichen Umfeld eine kleine Umfrage machen, um Selbstbild und Fremdbild genauer zu untersuchen. Also: Wie sehe ich mich, und wie siehst du mich?</p>
 <p>Wenn du mitmachst, wäre das wunderbar. Es dauert nur etwa 10 Minuten. Sei ehrlich, Kritik hilft mir. Dein Name kommt nicht in die Arbeit, ich brauche ihn nur, um die Antworten genau zuzuordnen.</p>
-<p>Danke dir! Julius</p>
+<p class="gruss">Danke dir! Julius</p>
+<a class="los" href="#f">Zu den 4 Fragen</a>
 </div>
 </header>
-<div class="stand" aria-live="polite"><span class="mini" aria-hidden="true"><svg viewBox="0 0 300 200"><use href="#julius"/></svg></span><div class="balken"><span></span><span></span><span></span><span></span><span></span><span></span></div><b id="zahl">Noch 6 Felder</b></div>
+<div class="stand" aria-live="polite"><span class="mini" aria-hidden="true"><svg viewBox="0 0 300 200"><use href="#see"/><use href="#julius"/></svg></span><div class="balken"><span></span><span></span><span></span><span></span><span></span><span></span></div><b id="zahl">Noch 6 Felder</b></div>
 <form id="f" autocomplete="off" novalidate>
 <section class="du">
 <label for="name">Wie heißt du?</label><input id="name" required placeholder="Dein Vorname">
@@ -119,7 +152,7 @@ body.fertig button.senden{background:none;color:#fff;border:1.5px solid var(--le
 <section><label for="a2"><b>2</b><span>Was schätzt du besonders an mir? <small>Fällt dir eine Situation dazu ein?</small></span></label><textarea id="a2" required placeholder="Zum Beispiel: Als wir …"></textarea></section>
 <section><label for="a3"><b>3</b><span>Wie wirke ich auf dich, wenn es schwierig oder stressig wird? <small>Wann hast du das erlebt?</small></span></label><textarea id="a3" required placeholder="Ganz ehrlich …"></textarea></section>
 <section><label for="a4"><b>4</b>Was könnte ich deiner Meinung nach manchmal anders machen?</label><textarea id="a4" required placeholder="Ein Tipp von dir …"></textarea></section>
-<div id="danke"><div class="abzug"><div class="motiv"><svg class="figur" viewBox="0 0 300 200" role="img" aria-label="Porträt von Julius, gezeichnet"><use href="#julius"/></svg><i></i><i></i><i></i><i></i></div></div><span class="gross">Im Kasten!</span>Danke, dass du dir Zeit genommen hast.</div>
+<div id="danke"><div class="abzug"><div class="motiv"><svg class="szene" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#see"/></svg><svg class="figur" viewBox="0 0 300 200" role="img" aria-label="Porträt von Julius, gezeichnet"><use href="#julius"/></svg><span class="af" aria-hidden="true"></span><i></i><i></i><i></i><i></i></div></div><span class="gross">Im Kasten!</span>Danke, dass du dir Zeit genommen hast.</div>
 <button class="senden"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Als PDF an Julius senden</span></button>
 <p id="meldung">Wähle danach WhatsApp und dann Julius.</p>
 <a id="laden" class="knopf" hidden>PDF speichern</a>
@@ -139,6 +172,7 @@ function stand(){
   document.body.style.setProperty('--unscharf',stufen[n]+'px');
   document.body.style.setProperty('--mini',(stufen[n]/3).toFixed(1)+'px');
   document.body.classList.toggle('scharf',n===6);
+  document.body.style.setProperty('--voll',Math.round(n/6*100)+'%');
   el('hinweis').textContent=n===0?'Noch unscharf. Jede Antwort stellt scharf.':n<6?'Wird schon klarer …':'Jetzt ist es scharf. Unten abschicken!';
   document.querySelectorAll('section:not(.du)').forEach(k=>k.classList.toggle('fertig',!!k.querySelector('textarea').value.trim()));
 }
