@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Wie siehst du mich?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1f2a44;color:#1f2a44;font:17px/1.45 -apple-system,system-ui,sans-serif}
+main{max-width:460px;margin:auto;padding:calc(28px + env(safe-area-inset-top)) 18px 40px}
+h1{color:#fff;font:700 36px/1.1 Georgia,serif;margin:0 0 12px}
+header p{color:#dbe1f2;margin:0 0 14px}
+section{background:#fbf7ef;border-radius:18px;padding:18px;margin-bottom:14px}
+label{display:block;font:700 18px/1.3 Georgia,serif;margin:0 0 10px}
+label b{color:#c4572e;margin-right:6px}
+input,textarea{width:100%;border:1px solid #d5cdbd;border-radius:10px;padding:11px;font:inherit;background:#fff;color:inherit}
+input+label{margin-top:16px}
+textarea{min-height:100px;resize:vertical}
+button,a.knopf{display:block;width:100%;border:0;border-radius:14px;padding:16px;background:#e8a13a;font:700 17px system-ui;color:#1f2a44;text-align:center;text-decoration:none}
+#meldung{color:#fff;text-align:center;margin-top:12px}
+#laden{margin-top:10px;background:#fbf7ef}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Wie siehst du mich?</h1>
+<p>Ey, hör mal zu: Ich brauche für meine Hausarbeit deine Unterstützung!</p>
+<p>Wir sollen in unserem persönlichen Umfeld eine kleine Umfrage machen, um Selbstbild und Fremdbild genauer zu untersuchen. Also: Wie sehe ich mich, und wie siehst du mich?</p>
+<p>Wenn du mitmachst, wäre das wunderbar. Es dauert nur etwa 10 Minuten. Sei ehrlich, Kritik hilft mir. Dein Name kommt nicht in die Arbeit, ich brauche ihn nur, um die Antworten genau zuzuordnen.</p>
+<p>Danke dir! Julius</p>
+</header>
+<form id="f" autocomplete="off">
+<section>
+<label for="name">Wie heißt du?</label><input id="name" required>
+<label for="rolle">Wer bist du für mich?</label><input id="rolle" required placeholder="z. B. Bruder, Mama, Cousine">
+</section>
+<section><label for="a1"><b>1</b>Welche drei Eigenschaften verbindest du mit mir?</label><textarea id="a1" required></textarea></section>
+<section><label for="a2"><b>2</b>Was schätzt du besonders an mir? Fällt dir eine Situation dazu ein?</label><textarea id="a2" required></textarea></section>
+<section><label for="a3"><b>3</b>Wie wirke ich auf dich, wenn es schwierig oder stressig wird? Wann hast du das erlebt?</label><textarea id="a3" required></textarea></section>
+<section><label for="a4"><b>4</b>Was könnte ich deiner Meinung nach manchmal anders machen?</label><textarea id="a4" required></textarea></section>
+<button>Als PDF an Julius senden</button>
+<p id="meldung">Wähle danach WhatsApp und dann Julius.</p>
+<a id="laden" class="knopf" hidden>PDF speichern</a>
+</form>
+</main>
+<script src="pdf.js"></script>
+<script>
+const ids=['name','rolle','a1','a2','a3','a4'], el=id=>document.getElementById(id);
+ids.forEach(id=>{try{el(id).value=localStorage.getItem('wsdm-'+id)||''}catch(e){}
+  el(id).addEventListener('input',()=>{try{localStorage.setItem('wsdm-'+id,el(id).value)}catch(e){}});});
+el('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const rolle=el('rolle').value.trim();
+  // Der Name steht nur im Dateinamen, nicht in der PDF
+  const bloecke=[...document.querySelectorAll('textarea')].map(t=>({frage:t.labels[0].textContent.replace(/^\d/,m=>m+'. '),antwort:t.value.trim()}));
+  const dateiname=('Fragebogen '+el('name').value.trim()).replace(/[\\/:*?"<>|]/g,'')+'.pdf';
+  const datei=new File([machePdf('Wie siehst du mich? Antworten von: '+rolle,bloecke)],dateiname,{type:'application/pdf'});
+  const a=el('laden');a.href=URL.createObjectURL(datei);a.download=dateiname;
+  const ersatz=()=>{a.hidden=false;el('meldung').textContent='Tippe auf „PDF speichern“ und schick mir die Datei dann über WhatsApp.';};
+  if(navigator.canShare&&navigator.canShare({files:[datei]})){
+    try{await navigator.share({files:[datei]});el('meldung').textContent='Danke dir! Falls nichts angekommen ist, tippe nochmal auf Senden.';}
+    catch(err){if(err.name!=='AbortError')ersatz();}
+  }else ersatz();
+});
+</script>
+</body>
+</html>
