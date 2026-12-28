@@ -16,7 +16,8 @@ function machePdf(titel,bloecke){ // bloecke: [{frage, antwort}]
   const seiten=[[]];let y=780;
   const zeile=(t,g,fett,ab)=>{if(y<70){seiten.push([]);y=780;}
     seiten[seiten.length-1].push(`BT /F${fett?2:1} ${g} Tf 60 ${y} Td (${t.replace(/[\\()]/g,'\\$&')}) Tj ET`);y-=ab;};
-  umbrechen(titel,18,470).forEach(t=>zeile(t,18,true,24));y-=10;
+  seiten[0].push('0.05 0.20 0.27 rg 0 752 595 90 re f 0.97 0.73 0.22 rg 0 748 595 4 re f 1 1 1 rg');
+  y=800;umbrechen(titel,18,470).forEach(t=>zeile(t,18,true,24));seiten[0].push('0.1 0.16 0.22 rg');y=710;
   for(const b of bloecke){if(y<130){seiten.push([]);y=780;}
     umbrechen(b.frage,12,470).forEach(t=>zeile(t,12,true,17));y-=2;
     umbrechen(b.antwort||'-',11,470).forEach(t=>zeile(t,11,false,16));y-=16;}

@@ -3,55 +3,153 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0d3444">
+<meta property="og:title" content="Wie siehst du mich?">
+<meta property="og:description" content="Julius braucht 10 Minuten deiner ehrlichen Meinung.">
 <meta name="robots" content="noindex">
 <title>Wie siehst du mich?</title>
 <style>
+:root{--see:#093644;--see2:#04232f;--nebel:#edf7f8;--tinte:#0b2936;--leise:#bad8dd;--gelb:#fbbc30;--gruen:#1f9a58;--rand:rgba(45,105,120,.42);--r:22px;--p:16px}
 *{box-sizing:border-box}
-body{margin:0;background:#1f2a44;color:#1f2a44;font:17px/1.45 -apple-system,system-ui,sans-serif}
-main{max-width:460px;margin:auto;padding:calc(28px + env(safe-area-inset-top)) 18px 40px}
-h1{color:#fff;font:700 36px/1.1 Georgia,serif;margin:0 0 12px}
-header p{color:#dbe1f2;margin:0 0 14px}
-section{background:#fbf7ef;border-radius:18px;padding:18px;margin-bottom:14px}
-label{display:block;font:700 18px/1.3 Georgia,serif;margin:0 0 10px}
-label b{color:#c4572e;margin-right:6px}
-input,textarea{width:100%;border:1px solid #d5cdbd;border-radius:10px;padding:11px;font:inherit;background:#fff;color:inherit}
+html{color-scheme:light}
+body{margin:0;min-height:100dvh;background:linear-gradient(var(--see),var(--see2) 700px) var(--see2);color:var(--tinte);font:17px/1.5 -apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:480px;margin:auto;padding:0 16px calc(40px + env(safe-area-inset-bottom))}
+h1,.gross{font-family:"Avenir Next Condensed","Avenir Next",sans-serif-condensed,system-ui;font-weight:800;letter-spacing:-.01em}
+/* Sucher */
+h1{font-size:clamp(46px,15vw,66px);line-height:.95;text-align:center;color:#fff;margin:calc(24px + env(safe-area-inset-top)) 0 18px}
+.motiv{position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:14px;background:
+ radial-gradient(circle at 16% 28%,rgba(255,205,100,.75) 0 7%,transparent 8%),
+ radial-gradient(circle at 84% 20%,rgba(255,205,100,.5) 0 9%,transparent 10%),
+ radial-gradient(circle at 76% 56%,rgba(110,215,205,.45) 0 6%,transparent 7%),
+ radial-gradient(circle at 25% 66%,rgba(255,255,255,.18) 0 5%,transparent 6%),
+ linear-gradient(#1f6478,#0c3c4d)}
+.motiv .figur{position:absolute;inset:0;width:100%;height:100%;filter:blur(var(--unscharf,7px));transition:filter .5s}
+.motiv i{position:absolute;width:24px;height:24px;border:solid #fff;border-width:0;opacity:.9;transition:transform .4s,border-color .3s}
+.motiv i:nth-of-type(1){left:12px;top:12px;border-width:2px 0 0 2px}.motiv i:nth-of-type(2){right:12px;top:12px;border-width:2px 2px 0 0}
+.motiv i:nth-of-type(3){left:12px;bottom:12px;border-width:0 0 2px 2px}.motiv i:nth-of-type(4){right:12px;bottom:12px;border-width:0 2px 2px 0}
+body.scharf .motiv i{border-color:#5fe59a}
+body.scharf .sucher i:nth-of-type(1){transform:translate(10px,10px)}body.scharf .sucher i:nth-of-type(2){transform:translate(-10px,10px)}
+body.scharf .sucher i:nth-of-type(3){transform:translate(10px,-10px)}body.scharf .sucher i:nth-of-type(4){transform:translate(-10px,-10px)}
+.hinweis{margin:10px 0 24px;text-align:center;color:var(--leise);font-size:15px;text-wrap:balance}
+.brief{color:#fff;padding:0 4px;margin-bottom:22px}
+.brief p{margin:0 0 12px;text-wrap:pretty}
+.brief p:first-child{font-size:21px;line-height:1.35;font-weight:700}
+.brief p:last-child{color:var(--gelb);font-weight:700}
+/* Fortschritt */
+.stand{position:sticky;top:0;z-index:5;margin:0 -16px 14px;padding:calc(10px + env(safe-area-inset-top)) 20px 10px;background:rgba(4,35,47,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:14px;display:flex;align-items:center;gap:12px}
+.balken{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.balken span{height:6px;border-radius:9px;background:rgba(255,255,255,.2);transition:background .3s}
+.balken span.an{background:var(--gruen)}
+.stand b{font-variant-numeric:tabular-nums;min-width:6.6em;text-align:right;font-weight:600}
+/* Karten */
+section{position:relative;background:var(--nebel);border:1px solid var(--rand);border-radius:var(--r);padding:var(--p);margin-bottom:12px;scroll-margin-top:70px}
+section.du{background:var(--leise)}
+label{display:block;font-weight:700;font-size:19px;line-height:1.3;margin:0 0 10px;text-wrap:balance}
+label b{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:8px;border-radius:50%;background:var(--see);color:#fff;font-size:15px;vertical-align:2px;transition:background .3s}
+section.fertig label b{background:var(--gruen)}
+input,textarea{width:100%;border:1.5px solid var(--rand);border-radius:calc(var(--r) - var(--p) + 4px);padding:12px 13px;font:inherit;background:#fff;color:inherit;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{outline:0;border-color:var(--see);box-shadow:0 0 0 4px rgba(251,188,48,.6)}
+::placeholder{color:#647f89}
 input+label{margin-top:16px}
-textarea{min-height:100px;resize:vertical}
-button,a.knopf{display:block;width:100%;border:0;border-radius:14px;padding:16px;background:#e8a13a;font:700 17px system-ui;color:#1f2a44;text-align:center;text-decoration:none}
-#meldung{color:#fff;text-align:center;margin-top:12px}
-#laden{margin-top:10px;background:#fbf7ef}
+textarea{min-height:104px;resize:none;overflow:hidden}
+section.fehlt{box-shadow:0 0 0 3px var(--gelb)}
+button.senden,a.knopf{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border:0;border-radius:var(--r);margin-top:18px;background:var(--gelb);font:700 18px system-ui;color:var(--tinte);text-decoration:none;cursor:pointer;transition:transform .1s}
+button.senden:active{transform:scale(.98)}
+button.senden:focus-visible,a.knopf:focus-visible{outline:3px solid #fff;outline-offset:3px}
+a.knopf[hidden]{display:none}
+a.knopf{background:var(--nebel)}
+#meldung{color:#fff;text-align:center;margin:12px 8px 0;font-size:15px}
+#danke{display:none;text-align:center;color:#fff;padding:8px 0 16px}
+#danke .gross{display:block;font-size:44px;line-height:1}
+body.fertig #danke{display:block}
+#blitz{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}
+body.klick #blitz{animation:blitz .6s ease-out}
+@keyframes blitz{8%{opacity:.95}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.mini{width:60px;height:40px;flex:none;overflow:hidden;border-radius:7px;background:#1f6478;border:1.5px solid var(--leise)}
+.mini svg{display:block;width:100%;height:100%;filter:blur(var(--mini,2.4px));transition:filter .4s}
+section{scroll-margin-top:84px}
+label:has(b){display:grid;grid-template-columns:30px 1fr;column-gap:11px;align-items:start;text-wrap:pretty}
+label:has(b) b{margin:-2px 0 0}
+label small{display:block;font-weight:500;font-size:16px;margin-top:3px;color:#3d5f6b}
+input,textarea{border-color:#8aa9b2}
+section.fertig:not(:focus-within){background:#d9ecef}
+section.fehlt{box-shadow:0 0 0 3px #e2602f}
+section.fehlt::after{content:"Hier fehlt noch deine Antwort.";display:block;margin-top:9px;font-weight:600;font-size:15px;color:#a83c14}
+#danke{padding:22px 0 6px}
+.abzug{width:250px;margin:0 auto 22px;padding:10px 10px 34px;background:#fff;transform:rotate(-2.5deg);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.abzug .motiv{border-radius:2px}
+#danke .abzug .figur{filter:none}
+.abzug i{display:none}
+body.fertig button.senden{background:none;color:#fff;border:1.5px solid var(--leise)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="julius" viewBox="0 0 300 200">
+<path d="M62 200C66 152 104 138 150 138S234 152 238 200Z" fill="#14808c"/>
+<path d="M132 112h36v30c-8 12-28 12-36 0Z" fill="#c99a78"/>
+<ellipse cx="150" cy="82" rx="37" ry="44" fill="#dcb08c"/>
+<path d="M111 84C104 34 128 20 154 22c30 1 42 26 35 62-5-14-9-22-15-27-18 7-38 6-49-1-7 7-10 16-14 28Z" fill="#4a3124"/>
+<path d="M127 75q8-5 15 0M158 75q8-5 15 0" fill="none" stroke="#4a3124" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="135" cy="85" r="3.6" fill="#132431"/><circle cx="165" cy="85" r="3.6" fill="#132431"/>
+<path d="M150 86q-5 12 2 13" fill="none" stroke="#a9745a" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M136 106q14 12 28 0" fill="none" stroke="#83402f" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M112 144L136 172M188 144L164 172" stroke="#fbbc30" stroke-width="5"/>
+<rect x="122" y="166" width="56" height="34" rx="6" fill="#161b22"/><rect x="128" y="160" width="18" height="8" rx="2" fill="#161b22"/><circle cx="150" cy="184" r="12" fill="#45505c" stroke="#fbbc30" stroke-width="3"/><circle cx="146" cy="180" r="3" fill="#fff"/>
+</symbol></svg>
 <main>
 <header>
-<h1>Wie siehst du mich?</h1>
+<h1>Wie siehst<br>du mich?</h1>
+<div class="sucher" id="bild"><div class="motiv"><svg class="figur" viewBox="0 0 300 200" role="img" aria-label="Porträt von Julius, gezeichnet"><use href="#julius"/></svg><i></i><i></i><i></i><i></i></div></div>
+<p class="hinweis" id="hinweis">Noch unscharf. Jede Antwort stellt scharf.</p>
+<div class="brief">
 <p>Ey, hör mal zu: Ich brauche für meine Hausarbeit deine Unterstützung!</p>
 <p>Wir sollen in unserem persönlichen Umfeld eine kleine Umfrage machen, um Selbstbild und Fremdbild genauer zu untersuchen. Also: Wie sehe ich mich, und wie siehst du mich?</p>
 <p>Wenn du mitmachst, wäre das wunderbar. Es dauert nur etwa 10 Minuten. Sei ehrlich, Kritik hilft mir. Dein Name kommt nicht in die Arbeit, ich brauche ihn nur, um die Antworten genau zuzuordnen.</p>
 <p>Danke dir! Julius</p>
+</div>
 </header>
-<form id="f" autocomplete="off">
-<section>
-<label for="name">Wie heißt du?</label><input id="name" required>
+<div class="stand" aria-live="polite"><span class="mini" aria-hidden="true"><svg viewBox="0 0 300 200"><use href="#julius"/></svg></span><div class="balken"><span></span><span></span><span></span><span></span><span></span><span></span></div><b id="zahl">Noch 6 Felder</b></div>
+<form id="f" autocomplete="off" novalidate>
+<section class="du">
+<label for="name">Wie heißt du?</label><input id="name" required placeholder="Dein Vorname">
 <label for="rolle">Wer bist du für mich?</label><input id="rolle" required placeholder="z. B. Bruder, Mama, Cousine">
 </section>
-<section><label for="a1"><b>1</b>Welche drei Eigenschaften verbindest du mit mir?</label><textarea id="a1" required></textarea></section>
-<section><label for="a2"><b>2</b>Was schätzt du besonders an mir? Fällt dir eine Situation dazu ein?</label><textarea id="a2" required></textarea></section>
-<section><label for="a3"><b>3</b>Wie wirke ich auf dich, wenn es schwierig oder stressig wird? Wann hast du das erlebt?</label><textarea id="a3" required></textarea></section>
-<section><label for="a4"><b>4</b>Was könnte ich deiner Meinung nach manchmal anders machen?</label><textarea id="a4" required></textarea></section>
-<button>Als PDF an Julius senden</button>
+<section><label for="a1"><b>1</b>Welche drei Eigenschaften verbindest du mit mir?</label><textarea id="a1" required placeholder="z. B. geduldig, chaotisch, …"></textarea></section>
+<section><label for="a2"><b>2</b><span>Was schätzt du besonders an mir? <small>Fällt dir eine Situation dazu ein?</small></span></label><textarea id="a2" required placeholder="Zum Beispiel: Als wir …"></textarea></section>
+<section><label for="a3"><b>3</b><span>Wie wirke ich auf dich, wenn es schwierig oder stressig wird? <small>Wann hast du das erlebt?</small></span></label><textarea id="a3" required placeholder="Ganz ehrlich …"></textarea></section>
+<section><label for="a4"><b>4</b>Was könnte ich deiner Meinung nach manchmal anders machen?</label><textarea id="a4" required placeholder="Ein Tipp von dir …"></textarea></section>
+<div id="danke"><div class="abzug"><div class="motiv"><svg class="figur" viewBox="0 0 300 200" role="img" aria-label="Porträt von Julius, gezeichnet"><use href="#julius"/></svg><i></i><i></i><i></i><i></i></div></div><span class="gross">Im Kasten!</span>Danke, dass du dir Zeit genommen hast.</div>
+<button class="senden"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Als PDF an Julius senden</span></button>
 <p id="meldung">Wähle danach WhatsApp und dann Julius.</p>
 <a id="laden" class="knopf" hidden>PDF speichern</a>
 </form>
 </main>
+<div id="blitz"></div>
 <script src="pdf.js"></script>
 <script>
 const ids=['name','rolle','a1','a2','a3','a4'], el=id=>document.getElementById(id);
 ids.forEach(id=>{try{el(id).value=localStorage.getItem('wsdm-'+id)||''}catch(e){}
   el(id).addEventListener('input',()=>{try{localStorage.setItem('wsdm-'+id,el(id).value)}catch(e){}});});
+const stufen=[7,5.2,3.8,2.6,1.6,.7,0];
+function stand(){
+  const ok=ids.map(id=>!!el(id).value.trim()), n=ok.filter(Boolean).length;
+  document.querySelectorAll('.balken span').forEach((b,i)=>b.classList.toggle('an',ok[i]));
+  el('zahl').textContent=n===6?'Scharf!':'Noch '+(6-n)+(n===5?' Feld':' Felder');
+  document.body.style.setProperty('--unscharf',stufen[n]+'px');
+  document.body.style.setProperty('--mini',(stufen[n]/3).toFixed(1)+'px');
+  document.body.classList.toggle('scharf',n===6);
+  el('hinweis').textContent=n===0?'Noch unscharf. Jede Antwort stellt scharf.':n<6?'Wird schon klarer …':'Jetzt ist es scharf. Unten abschicken!';
+  document.querySelectorAll('section:not(.du)').forEach(k=>k.classList.toggle('fertig',!!k.querySelector('textarea').value.trim()));
+}
+function wachsen(t){if(t.tagName!=='TEXTAREA')return;t.style.height='auto';t.style.height=t.scrollHeight+3+'px';}
+ids.forEach(id=>{el(id).addEventListener('input',()=>{stand();wachsen(el(id));el(id).closest('section').classList.remove('fehlt');el(id).removeAttribute('aria-invalid')});wachsen(el(id));});
+stand();
 el('f').addEventListener('submit',async e=>{
   e.preventDefault();
+  const leer=ids.find(id=>!el(id).value.trim());
+  if(leer){const k=el(leer).closest('section');k.classList.add('fehlt');el(leer).setAttribute('aria-invalid','true');k.scrollIntoView({behavior:'smooth'});el(leer).focus({preventScroll:true});
+    el('meldung').textContent='Da fehlt noch etwas: „'+el(leer).labels[0].textContent.replace(/^\d/,'Frage $&: ')+'“';return;}
   const rolle=el('rolle').value.trim();
   // Der Name steht nur im Dateinamen, nicht in der PDF
   const bloecke=[...document.querySelectorAll('textarea')].map(t=>({frage:t.labels[0].textContent.replace(/^\d/,m=>m+'. '),antwort:t.value.trim()}));
@@ -60,7 +158,7 @@ el('f').addEventListener('submit',async e=>{
   const a=el('laden');a.href=URL.createObjectURL(datei);a.download=dateiname;
   const ersatz=()=>{a.hidden=false;el('meldung').textContent='Tippe auf „PDF speichern“ und schick mir die Datei dann über WhatsApp.';};
   if(navigator.canShare&&navigator.canShare({files:[datei]})){
-    try{await navigator.share({files:[datei]});el('meldung').textContent='Danke dir! Falls nichts angekommen ist, tippe nochmal auf Senden.';}
+    try{await navigator.share({files:[datei]});document.body.classList.remove('klick');void document.body.offsetWidth;document.body.classList.add('klick','fertig');document.querySelector('.senden span').textContent='Nochmal senden';el('danke').scrollIntoView({block:'center',behavior:'smooth'});el('meldung').textContent='Nichts angekommen? Tippe nochmal auf Senden.';}
     catch(err){if(err.name!=='AbortError')ersatz();}
   }else ersatz();
 });
