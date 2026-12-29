@@ -144,6 +144,7 @@ body.scharf .motiv i{border-color:#5fe59a}
 </form>
 </main>
 <div id="blitz"></div>
+<script src="feinschliff.js" data-ohne="staffeln,druecken,schatten,rand,schrift,fokus"></script>
 <script src="pdf.js"></script>
 <script src="leben.js?v=5"></script>
 <script>
@@ -154,7 +155,8 @@ const stufen=[7,5.2,3.8,2.6,1.6,.7,0];
 function stand(){
   const ok=ids.map(id=>!!el(id).value.trim()), n=ok.filter(Boolean).length;
   document.querySelectorAll('.balken span').forEach((b,i)=>b.classList.toggle('an',ok[i]));
-  el('zahl').textContent=n===6?'Scharf!':'Noch '+(6-n)+(n===5?' Feld':' Felder');
+  const satz=n===6?'Scharf!':'Noch '+(6-n)+(n===5?' Feld':' Felder');
+  if(el('zahl').textContent!==satz)window.Feinschliff?Feinschliff.textWechsel(el('zahl'),satz):el('zahl').textContent=satz;
   document.body.style.setProperty('--unscharf',stufen[n]+'px');
   document.body.style.setProperty('--mini',(stufen[n]/3).toFixed(1)+'px');
   document.body.classList.toggle('scharf',n===6);
